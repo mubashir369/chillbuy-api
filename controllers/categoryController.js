@@ -3,7 +3,10 @@ const ShopCategory = require("../models/ShopCategory");
 // Get all categories
 const getCategories = async (req, res) => {
   try {
+    
+    
     const categories = await ShopCategory.find();
+    console.log(categories);
     res.json(categories);
   } catch (error) {
     res.status(500).json({ message: error.message });
