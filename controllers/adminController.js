@@ -8,7 +8,7 @@ const handleError = (res, status = 500, message = "Server error") => {
 
 exports.createAdmin = async (req, res) => {
   try {
-    console.log("req.bodyreq.body",req.body);
+    
     
     const { username, password, email } = req.body;
 
@@ -21,6 +21,8 @@ exports.createAdmin = async (req, res) => {
     const existingAdmin = await Admin.findOne({
       $or: [{ username }, { email }]
     });
+
+    
     if (existingAdmin) {
       return handleError(res, 400, "Username or email already exists");
     }
@@ -79,6 +81,15 @@ exports.updateAdmin = async (req, res) => {
       data: { id: admin._id, username: admin.username, email: admin.email },
       message: "Admin updated successfully"
     });
+  } catch (error) {
+    console.error(error);
+    handleError(res);
+  }
+};
+exports.getAdmins = async (req, res) => {
+  try {
+    const admins = await Admin.find(); // hide password
+    res.status(200).json({ success: true, data: admins });
   } catch (error) {
     console.error(error);
     handleError(res);
